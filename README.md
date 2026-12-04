@@ -61,7 +61,9 @@ https://typst.app/project/rqTPs502DAhLTQctaUmbtn
 ### TODO
 [ ] 模板翻新（基本在 Typst 0.6.0 前成型，有部分人工造轮子成分）
 
-[ ] 支持 HUST 硕士、博士论文甚至作业报告模板
+[x] 支持 HUST 硕士、博士论文（`master-thesis-template.typ`，用法见 `master-thesis-sample.typ`）
+
+[ ] 作业报告模板
 
 [ ] template.typ 模块化
 

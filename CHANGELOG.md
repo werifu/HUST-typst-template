@@ -31,3 +31,7 @@
 * 修复了typst 0.9.0后引入的caption重复问题
 * 增加了适用于 HUST-CSE-UG 的自定义参考文献格式
 * 改善 README 说明文字
+
+**2026/12/03**
+
+* 新增研究生（硕士 / 博士）学位论文模板 `master-thesis-template.typ`，移植自 LaTeX 文档类 hustthesis v2.1.0，版面与其 xelatex 输出逐坐标一致
