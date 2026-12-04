@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US" page-range-format="expanded">
+  <info>
+    <title>hustthesis (biblatex-gb7714-2015, hustthesis options)</title>
+    <id>hustthesis-gb7714-2015</id>
+    <summary>Emulates the bibliography produced by the hustthesis LaTeX class v2.1.0:
+      biblatex-gb7714-2015 with isbn=false, url=false, doi=false, gbnamefmt=givenahead,
+      gbtype=false, gbpunctin=false, maxbibnames=minbibnames=6, no final punctuation.</summary>
+    <category citation-format="numeric"/>
+    <updated>2026-12-03T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="en">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="page-range-delimiter">-</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", " initialize-with=". " delimiter-precedes-et-al="always"/>
+      <et-al term="et-al"/>
+      <substitute>
+        <names variable="editor"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group prefix="(" suffix=")">
+          <number variable="edition" form="ordinal"/>
+          <text value=" ed."/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition" prefix="(" suffix=")"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="pages">
+    <text variable="page"/>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush" et-al-min="7" et-al-use-first="6">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <choose>
+          <if type="article-journal article-magazine article-newspaper" match="any">
+            <text variable="title"/>
+            <group delimiter=", ">
+              <text variable="container-title"/>
+              <text macro="year"/>
+              <group delimiter=": ">
+                <group>
+                  <text variable="volume"/>
+                  <text variable="issue" prefix="(" suffix=")"/>
+                </group>
+                <text macro="pages"/>
+              </group>
+            </group>
+          </if>
+          <else-if type="paper-conference chapter entry-encyclopedia" match="any">
+            <text variable="title"/>
+            <text variable="container-title" prefix="in: "/>
+            <group delimiter=": ">
+              <group delimiter=", ">
+                <text variable="event-place"/>
+                <text variable="publisher-place"/>
+                <text variable="publisher"/>
+                <text macro="year"/>
+              </group>
+              <text macro="pages"/>
+            </group>
+          </else-if>
+          <else-if type="patent">
+            <group delimiter=": ">
+              <text variable="title"/>
+              <group delimiter=", ">
+                <text variable="publisher-place"/>
+                <group delimiter=" ">
+                  <text variable="number"/>
+                  <text value="[P]"/>
+                </group>
+              </group>
+            </group>
+            <text macro="year"/>
+          </else-if>
+          <else-if type="thesis">
+            <group>
+              <text variable="title"/>
+              <text variable="genre" prefix="[" suffix="]"/>
+            </group>
+            <group delimiter=", ">
+              <group delimiter=": ">
+                <text variable="publisher-place"/>
+                <!-- Typst 把 biblatex 的 institution 映射为 authority -->
+                <text variable="authority"/>
+              </group>
+              <text macro="year"/>
+            </group>
+          </else-if>
+          <else>
+            <group>
+              <text variable="title"/>
+              <text macro="edition"/>
+            </group>
+            <group delimiter=", ">
+              <group delimiter=": ">
+                <text variable="publisher-place"/>
+                <text variable="publisher"/>
+              </group>
+              <text macro="year"/>
+            </group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
